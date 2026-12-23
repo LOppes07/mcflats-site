@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://mcflats.bkon.com.br/api/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://mcflats.bkon.com.br/uploads/:path*" }
+  ],
+  "redirects": [
+    { "source": "/:lang(pt|en|es|it|ln)/apartment/:rest*", "destination": "https://reservas.mcflats.com.br/:lang/apartment/:rest*", "permanent": false },
+    { "source": "/:lang(pt|en|es|it|ln)/search", "destination": "https://reservas.mcflats.com.br/:lang/search", "permanent": false },
+    { "source": "/:lang(pt|en|es|it|ln)/reservation-find", "destination": "https://reservas.mcflats.com.br/:lang/reservation-find", "permanent": false },
+    { "source": "/customer/:path*", "destination": "https://reservas.mcflats.com.br/customer/:path*", "permanent": false },
+    { "source": "/:lang(pt|en|es|it|ln)", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}
